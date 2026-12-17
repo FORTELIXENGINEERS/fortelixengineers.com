@@ -98,3 +98,91 @@ header.is-compact .brand img{width:205px}
   header .brand img{width:205px}
   header.is-compact .brand img{width:150px}
 }
+
+/* Fluid desktop zoom layout, matching the behaviour of the previous website.
+   Keep the approved tablet/mobile media rules, branding and visual styling.
+   Desktop sections share the original 48px gutters, with no central width cap:
+   browser zoom changes the apparent gutters and text size naturally. */
+@media (min-width: 1061px) {
+  .wrap {
+    max-width: none;
+  }
+
+  /* The two homepage columns retain their approved 47:53 proportions.
+     The banner image follows the right-column width at its native aspect
+     ratio when zoomed out, rather than shrinking into a central container.
+     The original 600px minimum height still applies at ordinary sizes. */
+  .hero {
+    grid-template-columns: minmax(0, 47%) minmax(0, 53%);
+    min-height: max(600px, 28.725191vw);
+  }
+  .hero-copy {
+    padding-left: 48px;
+    min-width: 0;
+  }
+  .hero h1 {
+    max-width: 560px;
+  }
+  .hero-img {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  /* Keep the established card image proportions when columns expand.
+     Technical service illustrations continue to use object-fit: contain. */
+  .card .image {
+    height: auto;
+    aspect-ratio: 396 / 213;
+  }
+  .sector-grid .card .image {
+    height: auto;
+    aspect-ratio: 396 / 240;
+  }
+  .service-image {
+    height: auto;
+    aspect-ratio: 605 / 225;
+  }
+  .split-image {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Preserve readable text measure on very wide desktop screens while
+     the header, cards, forms and footer continue to span the viewport. */
+  .split p, .process-home > div:first-child p,
+  .service-copy p, .card-body p, .value p, .step p {
+    max-width: 75ch;
+  }
+  .split > *, .process-home > *, .contact-grid > *, .footgrid > *,
+  .service-list > *, .steps > *, .values > * {
+    min-width: 0;
+  }
+}
+
+/* About Us founder card: improve logo and name prominence.
+   These rules affect only the founder profile; the shared navigation,
+   other cards, page widths and zoom behaviour remain unchanged. */
+.profile h3 {
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 761px) {
+  .profile {
+    padding: 40px 32px;
+  }
+  .profile img {
+    width: min(100%, 520px);
+    margin-bottom: 24px;
+  }
+  .profile h3 {
+    font-size: clamp(26px, 1.7vw, 34px);
+    margin-bottom: 7px;
+  }
+  .profile p {
+    font-size: 19px;
+    line-height: 1.45;
+  }
+}
